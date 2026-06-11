@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IAF EEG Pipeline — Demo</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #4ade80;
+      --orange: #fb923c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+    .subtitle { color: var(--muted); margin-bottom: 2rem; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .step {
+      background: var(--card);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .step strong { display: block; color: var(--accent); font-size: 1.1rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 { margin-top: 0; font-size: 1.15rem; }
+    img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #fff;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    @media (max-width: 800px) { .grid-2 { grid-template-columns: 1fr; } }
+    code {
+      background: #0b1220;
+      padding: 0.15rem 0.4rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .cmd {
+      background: #0b1220;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 1rem;
+      font-family: ui-monospace, monospace;
+      font-size: 0.9rem;
+      overflow-x: auto;
+    }
+    .pill {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-right: 0.4rem;
+    }
+    .pill.green { background: #14532d; color: var(--green); }
+    .pill.orange { background: #7c2d12; color: var(--orange); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>IAF EEG Pipeline</h1>
+    <p class="subtitle">
+      Demo: estimate <strong>Individual Alpha Frequency</strong> and compare personalized neurofeedback bands vs fixed 10–12 Hz.
+    </p>
+
+    <div class="steps">
+      <div class="step"><strong>1</strong>Load resting EEG</div>
+      <div class="step"><strong>2</strong>Pick eyes-closed segments</div>
+      <div class="step"><strong>3</strong>Compute PSD</div>
+      <div class="step"><strong>4</strong>Estimate IAF</div>
+      <div class="step"><strong>5</strong>Build [IAF, IAF+2] band</div>
+      <div class="step"><strong>6</strong>Compare vs 10–12 Hz</div>
+    </div>
+
+    <div class="card">
+      <h2>Pipeline walkthrough (one segment)</h2>
+      <p>
+        <span class="pill green">Personalized</span>
+        <span class="pill orange">Fixed 10–12 Hz</span>
+      </p>
+      <img src="../outputs/demo_walkthrough.png" alt="IAF pipeline walkthrough" />
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2>Per-segment PSD report</h2>
+        <img src="../outputs/figures/subject_01_segment_00.png" alt="Subject 01 segment PSD" />
+      </div>
+      <div class="card">
+        <h2>Batch summary dashboard</h2>
+        <img src="../outputs/summary_dashboard.png" alt="Summary dashboard" />
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Run it yourself</h2>
+      <div class="cmd">
+cd ~/Desktop/iaf-eeg-pipeline<br>
+source .venv/bin/activate<br>
+pip install ".[dashboard]"<br>
+iaf-pipeline demo<br>
+iaf-pipeline dashboard
+      </div>
+      <p style="margin-top: 1rem; color: var(--muted);">
+        Use <code>iaf-pipeline run</code> (without <code>--demo</code>) for real Alpha Waves EEG from Zenodo.
+      </p>
+    </div>
+  </div>
+</body>
+</html>
